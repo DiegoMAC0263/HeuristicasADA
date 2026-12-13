@@ -295,29 +295,24 @@ int IGnoLS(vector<int> &BS) {
   return bmk;
 }
 
-typedef int (*tMetodo)(vector<int> &);
-
-void Experimento(string sMetodo, tMetodo pMetodo) {
-  vector<int> SS;
-  ofstream fout(sMetodo + ".txt");
-  fout << sMetodo << endl;
-  vector<string> Instancias = {"ta051", "ta052", "ta053", "ta054", "ta055",
-                               "ta056", "ta057", "ta058", "ta059", "ta060"};
-  for (auto &instancia : Instancias) {
-    cargar("flowshop/" + instancia);
-    fout << instancia;
-    for (int i = 10; i > 0; i--)
-      fout << "," << (*pMetodo)(SS);
-    fout << endl;
-  }
-  fout.close();
-}
-
 int main() {
-  Experimento("ilsb", ILS_B);
-  // Experimento("ilsrw", ILS_RW);
-  // Experimento("ilssa", ILS_SA);
-  // Experimento("ig", IG);
-  // Experimento("ignl", IGnoLS);
+  vector<int> SS;
+  cargar("flowshop/ta023");
+  cout << nT << " x " << mM << endl;
+
+  cout << "ilssa " << ILS_SA(SS) << endl;
+  for (auto &j : SS)
+    cout << j << ",";
+  cout << endl;
+
+  cout << "ig " << IG(SS) << endl;
+  for (auto &j : SS)
+    cout << j << ",";
+  cout << endl;
+
+  cout << "ign " << IGnoLS(SS) << endl;
+  for (auto &j : SS)
+    cout << j << ",";
+  cout << endl;
   return 0;
 }
